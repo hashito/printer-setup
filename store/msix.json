@@ -1,0 +1,10 @@
+{
+  "_note": "MSIX の ID。Partner Center →「製品 ID」ページの値（2026-11-23 に名前を予約・Store ID 9NN04718DWL2）。秘密情報ではない",
+  "identityName": "hashito.49721B7454B61",
+  "publisher": "CN=C795C21A-10BF-4CE2-964B-7BE1624C65BA",
+  "publisherDisplayName": "hashito",
+  "displayName": "プリンタかんたん接続",
+  "description": "ネットワークや USB のプリンタを探して、Windows につなぐまでお手伝いします。",
+  "storeId": "9NN04718DWL2",
+  "packageFamilyName": "hashito.49721B7454B61_atg2z9t5n3pwc"
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "brother-hl-l2375dw",
+    "vendor": "brother",
+    "model": "HL-L2375DW",
+    "year": 2019,
+    "kind": "モノクロレーザー",
+    "covers": ["IPP Everywhere", "PCL6・BR-Script3", "Brother private MIB の 1284 ID"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "Brother HL-L2375DW series", "host": "BRW0080927AFBCE.local", "port": 631,
+          "txt": { "ty": "Brother HL-L2375DW series", "rp": "ipp/print", "usb_MFG": "Brother", "usb_MDL": "HL-L2375DW series", "pdl": "application/octet-stream,image/urf,image/pwg-raster,application/pdf,application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "Brother", "model": "HL-L2375DW series", "friendly": "Brother HL-L2375DW series" },
+      "snmp": { "version": "v2c", "sysDescr": "Brother NC-8300w, Firmware Ver.1.04  (18.02.14),MID 8C5-K9F,FID 2", "hrDeviceType": "printer", "hrDeviceDescr": "Brother HL-L2375DW series", "prtName": "Brother HL-L2375DW series",
+        "deviceId": "MFG:Brother;CMD:PJL,PCL,PCLXL,URF,PWGRaster,POSTSCRIPT;MDL:HL-L2375DW series;CLS:PRINTER;CID:Brother Laser Type1;", "deviceIdOid": "brother" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["Brother HL-L2375DW series"],
+        "document-format-supported": ["application/octet-stream", "image/urf", "image/pwg-raster", "application/pdf", "application/vnd.hp-PCL", "application/vnd.hp-PCLXL", "application/postscript"],
+        "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "brother-dcp-j4225n",
+    "vendor": "brother",
+    "model": "DCP-J4225N",
+    "year": 2020,
+    "kind": "家庭用インクジェット複合機",
+    "covers": ["mDNS・IPP Everywhere", "WSD"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "Brother DCP-J4225N", "host": "BRW3C2AF4.local", "port": 631,
+          "txt": { "ty": "Brother DCP-J4225N", "rp": "ipp/print", "pdl": "application/octet-stream,image/urf,image/pwg-raster,image/jpeg" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "Brother", "model": "DCP-J4225N", "friendly": "Brother DCP-J4225N" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["Brother DCP-J4225N"],
+        "document-format-supported": ["application/octet-stream", "image/urf", "image/pwg-raster", "image/jpeg"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "port"] }
+  },
+  {
+    "id": "brother-hl-5450dn",
+    "vendor": "brother",
+    "model": "HL-5450DN",
+    "year": 2012,
+    "kind": "モノクロレーザー（有線 LAN）",
+    "covers": ["IPP 1.1（octet-stream だけ）", "1284 ID の CMD から PCL6 を判定", "Brother private MIB"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "Brother NC-8000h, Firmware Ver.1.08  (12.08.02),MID 8C5-E81,FID 2", "hrDeviceType": "printer", "hrDeviceDescr": "Brother HL-5450DN series",
+        "deviceId": "MFG:Brother;CMD:PJL,PCL,PCLXL,POSTSCRIPT;MDL:HL-5450DN series;CLS:PRINTER;CID:Brother Laser Type1;", "deviceIdOid": "brother" },
+      "ipp": { "path": "ipp", "attrs": { "printer-make-and-model": ["Brother HL-5450DN series"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "brother-hl-5240-lpt",
+    "vendor": "brother",
+    "model": "HL-5240（パラレル接続）",
+    "year": 2005,
+    "kind": "モノクロレーザー",
+    "covers": ["パラレルポート（LPTENUM）", "ドライバ未導入"],
+    "usb": [
+      { "Name": "Brother HL-5240 series", "Manufacturer": "Brother", "Id": "LPTENUM\\BROTHERHL-5240_SERIES1E3A\\5&1C2B3A4D&0&LPT1", "Error": 28, "Hw": "LPTENUM\\BrotherHL-5240_seri1E3A", "Present": true }
+    ],
+    "expect": { "method": "usb-driver", "sources": ["lpt"] }
+  },
+  {
+    "id": "brother-ql-820nwb",
+    "vendor": "brother",
+    "model": "QL-820NWB",
+    "year": 2017,
+    "kind": "ラベルプリンタ",
+    "covers": ["_pdl-datastream と _printer（LPD）の Bonjour", "ラスタ独自方式"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "mdns": [
+        { "service": "_pdl-datastream._tcp", "instance": "Brother QL-820NWB", "host": "BRN3C2AF4.local", "port": 9100, "txt": { "ty": "Brother QL-820NWB", "product": "(Brother QL-820NWB)" } },
+        { "service": "_printer._tcp", "instance": "Brother QL-820NWB", "host": "BRN3C2AF4.local", "port": 515, "txt": { "ty": "Brother QL-820NWB", "rp": "BINARY_P1" } }
+      ],
+      "snmp": { "version": "v2c", "sysDescr": "Brother NC-31h, Firmware Ver.1.04", "hrDeviceType": "printer", "hrDeviceDescr": "Brother QL-820NWB" }
+    },
+    "expect": { "method": "vendor", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "brother-pt-p750w",
+    "vendor": "brother",
+    "model": "PT-P750W",
+    "year": 2015,
+    "kind": "ラベルライター（Wi-Fi）",
+    "covers": ["SNMP なし・mDNS だけ"],
+    "net": {
+      "ports": [9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "Brother PT-P750W", "host": "BRWPTP750W.local", "port": 9100, "txt": { "ty": "Brother PT-P750W" } } ]
+    },
+    "expect": { "method": "vendor", "sources": ["mdns", "port"] }
+  }
+]

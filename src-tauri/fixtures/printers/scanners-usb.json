@@ -1,0 +1,212 @@
+[
+  {
+    "id": "epson-gt-s650-usb",
+    "vendor": "epson",
+    "model": "GT-S650",
+    "year": 2014,
+    "kind": "フラットベッド スキャナ（USB）",
+    "covers": ["USB スキャナ", "WIA ドライバ導入済み（Image クラス）"],
+    "usb": [
+      {
+        "Name": "EPSON GT-S650",
+        "Manufacturer": "EPSON",
+        "Id": "USB\\VID_04B8&PID_013C\\5&2A1B3C4D&0&3",
+        "Class": "Image",
+        "Error": 0,
+        "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff | USB\\Class_ff",
+        "Present": true
+      }
+    ],
+    "expect": {
+      "functions": ["scan"],
+      "sources": ["usb"],
+      "scan": { "method": "usb-ready", "protocols": ["WIA"] }
+    }
+  },
+  {
+    "id": "canon-canoscan-lide400-usb-nodriver",
+    "vendor": "canon",
+    "model": "CanoScan LiDE 400",
+    "year": 2018,
+    "kind": "フラットベッド スキャナ（USB・バスパワー）",
+    "covers": ["USB スキャナ", "ドライバ未導入（コード 28）", "クラスが空でも VID と名前で判定"],
+    "usb": [
+      {
+        "Name": "CanoScan",
+        "Manufacturer": null,
+        "Id": "USB\\VID_04A9&PID_1912\\6&1F2E3D4C&0&2",
+        "Class": null,
+        "Error": 28,
+        "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff | USB\\Class_ff",
+        "Present": true
+      }
+    ],
+    "expect": {
+      "functions": ["scan"],
+      "sources": ["usb"],
+      "scan": { "method": "usb-driver" }
+    }
+  },
+  {
+    "id": "pfu-fi-7160-usb",
+    "vendor": "pfu",
+    "model": "fi-7160",
+    "year": 2014,
+    "kind": "業務用 ADF スキャナ（USB・PaperStream IP）",
+    "covers": ["業務用スキャナ", "TWAIN/ISIS と WIA の両方", "Fujitsu 名義（現 RICOH/PFU）"],
+    "usb": [
+      {
+        "Name": "fi-7160",
+        "Manufacturer": "PFU",
+        "Id": "USB\\VID_04C5&PID_132E\\6&3A4B5C6D&0&1",
+        "Class": "Image",
+        "Error": 0,
+        "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff",
+        "Present": true
+      }
+    ],
+    "expect": {
+      "functions": ["scan"],
+      "scan": { "method": "usb-ready", "protocols": ["WIA"] }
+    }
+  },
+  {
+    "id": "panasonic-kv-s1025c-usb-nodriver",
+    "vendor": "panasonic",
+    "model": "KV-S1025C",
+    "year": 2010,
+    "kind": "業務用 ADF スキャナ（USB・撤退メーカー）",
+    "covers": ["撤退メーカー（スキャナ事業終了）", "ドライバ未導入（コード 28）"],
+    "usb": [
+      {
+        "Name": "KV-S1025C",
+        "Manufacturer": null,
+        "Id": "USB\\VID_04DA&PID_1006\\5&11AA22BB&0&4",
+        "Class": null,
+        "Error": 28,
+        "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff",
+        "Present": true
+      }
+    ],
+    "expect": {
+      "functions": ["scan"],
+      "scan": { "method": "usb-driver" },
+      "gap": "メーカーの 64bit ドライバが無い世代はスキャンできない（ドライバの案内まで）"
+    }
+  },
+  {
+    "id": "plustek-opticslim-2680h-usb",
+    "vendor": "plustek",
+    "model": "OpticSlim 2680H",
+    "year": 2016,
+    "kind": "フラットベッド スキャナ（USB・TWAIN 中心）",
+    "covers": ["ニッチなメーカー", "WIA ドライバ導入済み"],
+    "usb": [
+      {
+        "Name": "Plustek OpticSlim 2680H",
+        "Manufacturer": "Plustek",
+        "Id": "USB\\VID_07B3&PID_1300\\5&22CC33DD&0&1",
+        "Class": "Image",
+        "Error": 0,
+        "Compat": "USB\\Class_ff",
+        "Present": true
+      }
+    ],
+    "expect": {
+      "functions": ["scan"],
+      "scan": { "method": "usb-ready" }
+    }
+  },
+  {
+    "id": "brother-dcp-j987n-usb-mfp",
+    "vendor": "brother",
+    "model": "DCP-J987N（USB 複合機）",
+    "year": 2018,
+    "kind": "家庭用インクジェット複合機（USB）",
+    "covers": ["USB 複合機（プリンタとスキャナが別のデバイス）", "スキャナ側だけドライバ未導入"],
+    "usb": [
+      {
+        "Name": "Brother DCP-J987N",
+        "Id": "USB\\VID_04F9&PID_0436&MI_00\\7&1A2B3C&0&0000",
+        "Error": 0,
+        "Compat": "USB\\Class_07&SubClass_01&Prot_02 | USB\\Class_07",
+        "Present": true
+      },
+      {
+        "Name": "Brother DCP-J987N",
+        "Id": "USBPRINT\\BROTHERDCP-J987N7A1B\\8&2B3C4D&0&USB001",
+        "Error": 0,
+        "Present": true
+      },
+      {
+        "Name": "Brother DCP-J987N",
+        "Id": "USB\\VID_04F9&PID_0436&MI_01\\7&1A2B3C&0&0001",
+        "Class": null,
+        "Error": 28,
+        "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff",
+        "Present": true
+      }
+    ],
+    "installedDrivers": ["Brother DCP-J987N Printer"],
+    "expect": {
+      "method": "usb-ready",
+      "functions": ["print", "scan"],
+      "sources": ["usb"],
+      "scan": { "method": "usb-driver" }
+    }
+  },
+  {
+    "id": "epson-ew-m752t-usb-mfp",
+    "vendor": "epson",
+    "model": "EW-M752T（USB 複合機）",
+    "year": 2019,
+    "kind": "家庭用インクジェット複合機（USB）",
+    "covers": ["USB 複合機", "プリンタ・スキャナともドライバ導入済み", "名前の違い（WIA-）を同じ機械として合体"],
+    "usb": [
+      {
+        "Name": "EPSON EW-M752T Series",
+        "Id": "USBPRINT\\EPSONEW-M752T_SERIES4E5F\\8&3C4D5E&0&USB001",
+        "Error": 0,
+        "Present": true
+      },
+      {
+        "Name": "WIA-EPSON EW-M752T Series",
+        "Manufacturer": "EPSON",
+        "Id": "USB\\VID_04B8&PID_1181&MI_00\\7&2B3C4D&0&0000",
+        "Class": "Image",
+        "Error": 0,
+        "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff",
+        "Present": true
+      }
+    ],
+    "installedDrivers": ["EPSON EW-M752T Series"],
+    "expect": {
+      "method": "usb-ready",
+      "functions": ["print", "scan"],
+      "scan": { "method": "usb-ready", "protocols": ["WIA"] }
+    }
+  },
+  {
+    "id": "canon-eos-camera-usb-not-scanner",
+    "vendor": null,
+    "model": "EOS Kiss（カメラ）",
+    "year": 2020,
+    "kind": "デジタルカメラ（USB・PTP）",
+    "covers": ["スキャナと間違えない（同じ Image クラス・キヤノンの VID）"],
+    "usb": [
+      {
+        "Name": "Canon EOS Kiss X10",
+        "Manufacturer": "Canon",
+        "Id": "USB\\VID_04A9&PID_32D9\\5&AA11BB22&0&2",
+        "Class": "Image",
+        "Error": 0,
+        "Compat": "USB\\Class_06&SubClass_01&Prot_01 | USB\\Class_06",
+        "Present": true
+      }
+    ],
+    "expect": { "found": false }
+  },
+  {"id": "kodak-alaris-s2050-usb", "vendor": "kodak-alaris", "model": "S2050", "year": 2019, "kind": "業務用 ADF スキャナ（USB）", "covers": ["Kodak Alaris（VID 29CC）", "WIA ドライバ導入済み"], "usb": [{"Name": "KODAK S2050 Scanner", "Manufacturer": "Kodak Alaris", "Id": "USB\\VID_29CC&PID_4E01\\A1B2C3D4", "Class": "Image", "Error": 0, "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff | USB\\Class_ff", "Present": true}], "expect": {"functions": ["scan"], "sources": ["usb"], "scan": {"method": "usb-ready", "protocols": ["WIA"]}}},
+  {"id": "avision-ad240u-usb-nodriver", "vendor": "avision", "model": "AD240U", "year": 2020, "kind": "ADF スキャナ（USB）", "covers": ["Avision（VID 0638）", "ドライバ未導入（コード 28）"], "usb": [{"Name": "AD240U", "Manufacturer": null, "Id": "USB\\VID_0638&PID_2B86\u0005&3C4D5E6F&0&1", "Class": null, "Error": 28, "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff | USB\\Class_ff", "Present": true}], "expect": {"functions": ["scan"], "sources": ["usb"], "scan": {"method": "usb-driver"}}},
+  {"id": "visioneer-patriot-h60-usb", "vendor": "visioneer", "model": "Patriot H60", "year": 2017, "kind": "ADF スキャナ（USB・古い世代）", "covers": ["Visioneer（VID 04A7）", "WIA ドライバ導入済み"], "usb": [{"Name": "Visioneer Patriot H60", "Manufacturer": "Visioneer", "Id": "USB\\VID_04A7&PID_04D1\u0006&2B3C4D5E&0&4", "Class": "Image", "Error": 0, "Compat": "USB\\Class_ff&SubClass_ff&Prot_ff | USB\\Class_ff", "Present": true}], "expect": {"functions": ["scan"], "sources": ["usb"], "scan": {"method": "usb-ready", "protocols": ["WIA"]}}}
+]

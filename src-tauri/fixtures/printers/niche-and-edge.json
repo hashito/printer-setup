@@ -1,0 +1,539 @@
+[
+  {
+    "id": "samsung-ml-2165-usb",
+    "vendor": "samsung",
+    "model": "ML-2165（SPL）",
+    "year": 2012,
+    "kind": "小型モノクロレーザー（USB）",
+    "covers": [
+      "撤退メーカー（HP が継承）",
+      "USB・ドライバ未導入"
+    ],
+    "usb": [
+      {
+        "Name": "Samsung ML-2160 Series",
+        "Manufacturer": "Samsung",
+        "Id": "USBPRINT\\SAMSUNGML-2160_SERIES2A3B\\7&1D2E3F4A&0&USB001",
+        "Error": 28,
+        "Present": true
+      }
+    ],
+    "expect": {
+      "method": "usb-driver",
+      "sources": [
+        "usb"
+      ]
+    }
+  },
+  {
+    "id": "dell-c1760nw",
+    "vendor": "dell",
+    "model": "Color Laser 1760nw",
+    "year": 2011,
+    "kind": "小型カラーレーザー（ホストベース・OEM）",
+    "covers": [
+      "撤退メーカー",
+      "WSD",
+      "OEM 機"
+    ],
+    "net": {
+      "ports": [
+        80,
+        515,
+        9100
+      ],
+      "wsd": {
+        "types": "wsdp:Device wprt:PrintDeviceType",
+        "manufacturer": "Dell",
+        "model": "Dell C1760nw Color Printer",
+        "friendly": "Dell C1760nw Color Printer"
+      },
+      "snmp": {
+        "version": "v2c",
+        "sysDescr": "Dell C1760nw Color Printer; Net 15.10,ESS 201104111600,IOT 01.03.00",
+        "hrDeviceType": "printer",
+        "hrDeviceDescr": "Dell C1760nw Color Printer"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "wsd",
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "pantum-p2500w",
+    "vendor": "pantum",
+    "model": "P2500W",
+    "year": 2017,
+    "kind": "小型モノクロレーザー（Wi-Fi）",
+    "covers": [
+      "新興メーカー",
+      "Mopria（PWG）"
+    ],
+    "net": {
+      "ports": [
+        80,
+        631,
+        9100
+      ],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "Pantum P2500W Series 1A2B3C",
+          "host": "Pantum-1A2B3C.local",
+          "port": 631,
+          "txt": {
+            "ty": "Pantum P2500W Series",
+            "rp": "ipp/print",
+            "pdl": "application/octet-stream,image/urf,image/pwg-raster"
+          }
+        }
+      ],
+      "ipp": {
+        "path": "ipp/print",
+        "attrs": {
+          "printer-make-and-model": [
+            "Pantum P2500W Series"
+          ],
+          "document-format-supported": [
+            "application/octet-stream",
+            "image/urf",
+            "image/pwg-raster"
+          ]
+        }
+      }
+    },
+    "expect": {
+      "method": "ipp",
+      "driver": "Microsoft IPP Class Driver",
+      "sources": [
+        "mdns",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "zebra-zd421",
+    "vendor": "zebra",
+    "model": "ZD421",
+    "year": 2021,
+    "kind": "ラベルプリンタ（ZPL）",
+    "covers": [
+      "ZPL",
+      "_pdl-datastream"
+    ],
+    "net": {
+      "ports": [
+        80,
+        515,
+        9100
+      ],
+      "mdns": [
+        {
+          "service": "_pdl-datastream._tcp",
+          "instance": "ZD421-203dpi ZPL",
+          "host": "XXZJA1B2C3.local",
+          "port": 9100,
+          "txt": {
+            "ty": "Zebra ZD421-203dpi ZPL"
+          }
+        }
+      ],
+      "snmp": {
+        "version": "v2c",
+        "sysDescr": "ZD421-203dpi ZPL",
+        "hrDeviceType": "printer",
+        "hrDeviceDescr": "Zebra ZD421"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "mdns",
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "star-tsp143iiilan",
+    "vendor": "star",
+    "model": "TSP143IIILAN",
+    "year": 2014,
+    "kind": "レシートプリンタ",
+    "covers": [
+      "Star Line モード",
+      "SNMP"
+    ],
+    "net": {
+      "ports": [
+        80,
+        9100
+      ],
+      "snmp": {
+        "version": "v2c",
+        "sysDescr": "Star TSP143IIILAN",
+        "hrDeviceType": "printer",
+        "hrDeviceDescr": "Star TSP143IIILAN"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "citizen-ct-s851ii",
+    "vendor": "citizen",
+    "model": "CT-S851II",
+    "year": 2015,
+    "kind": "レシートプリンタ",
+    "covers": [
+      "ESC/POS 互換",
+      "ポートだけ＋SNMP"
+    ],
+    "net": {
+      "ports": [
+        80,
+        9100
+      ],
+      "snmp": {
+        "version": "v2c",
+        "sysDescr": "CITIZEN CT-S851II",
+        "hrDeviceType": "printer",
+        "hrDeviceDescr": "CITIZEN CT-S851II"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "sato-cl4nx",
+    "vendor": "sato",
+    "model": "CL4NX Plus",
+    "year": 2019,
+    "kind": "ラベルプリンタ（SBPL）",
+    "covers": [
+      "SBPL",
+      "LPD・RAW"
+    ],
+    "net": {
+      "ports": [
+        80,
+        515,
+        9100
+      ],
+      "snmp": {
+        "version": "v2c",
+        "sysDescr": "SATO CL4NX Plus 305dpi",
+        "hrDeviceType": "printer",
+        "hrDeviceDescr": "SATO CL4NX Plus"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "fujitsu-printia-xl9500",
+    "vendor": "fujitsu",
+    "model": "Printia LASER XL-9500",
+    "year": 2008,
+    "kind": "A3 モノクロレーザー（業務用）",
+    "covers": [
+      "FM シリーズ系の業務機",
+      "SNMP v1"
+    ],
+    "net": {
+      "ports": [
+        80,
+        515,
+        9100
+      ],
+      "snmp": {
+        "version": "v1",
+        "sysDescr": "FUJITSU Printia LASER XL-9500",
+        "hrDeviceType": "printer",
+        "hrDeviceDescr": "FUJITSU XL-9500"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "fujitsu-fmpr-5000-lpt",
+    "vendor": "fujitsu",
+    "model": "FMPR-5000（パラレル）",
+    "year": 2002,
+    "kind": "ドットインパクトプリンタ",
+    "covers": [
+      "パラレル（LPT）",
+      "ドライバ導入済み"
+    ],
+    "usb": [
+      {
+        "Name": "FUJITSU FMPR-5000",
+        "Manufacturer": "FUJITSU",
+        "Id": "LPTENUM\\FUJITSUFMPR-50004E2A\\5&2A3B4C5D&0&LPT1",
+        "Error": 0,
+        "Present": true
+      }
+    ],
+    "expect": {
+      "method": "usb-ready",
+      "sources": [
+        "lpt"
+      ]
+    }
+  },
+  {
+    "id": "sii-rp-f10",
+    "vendor": "sii",
+    "model": "RP-F10",
+    "year": 2017,
+    "kind": "レシートプリンタ",
+    "covers": [
+      "USB・ドライバ未導入"
+    ],
+    "usb": [
+      {
+        "Name": "SII RP-F10",
+        "Manufacturer": "Seiko Instruments Inc.",
+        "Id": "USBPRINT\\SIIRP-F10G10B7C1\\7&3E4F5A6B&0&USB001",
+        "Error": 28,
+        "Present": true
+      }
+    ],
+    "expect": {
+      "method": "usb-driver",
+      "sources": [
+        "usb"
+      ]
+    }
+  },
+  {
+    "id": "kodak-esp-5250",
+    "vendor": "kodak",
+    "model": "ESP 5250",
+    "year": 2010,
+    "kind": "家庭用インクジェット複合機（サポート終了）",
+    "covers": [
+      "サポート終了メーカー"
+    ],
+    "net": {
+      "ports": [
+        80,
+        9100
+      ],
+      "mdns": [
+        {
+          "service": "_pdl-datastream._tcp",
+          "instance": "KODAK ESP 5200 Series AiO",
+          "host": "KodakESP5250.local",
+          "port": 9100,
+          "txt": {
+            "ty": "KODAK ESP 5200 Series AiO"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "mdns",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "iodata-etx-ps-p",
+    "vendor": "iodata",
+    "model": "ETX-PS/P ＋ 古いパラレルプリンタ",
+    "year": 2005,
+    "kind": "外付けプリントサーバー",
+    "covers": [
+      "プリントサーバー越しの古いプリンタ",
+      "LPD だけ",
+      "SNMP v1・sysDescr だけ"
+    ],
+    "net": {
+      "ports": [
+        80,
+        515
+      ],
+      "snmp": {
+        "version": "v1",
+        "sysDescr": "I-O DATA ETX-PS/P Print Server"
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "snmp",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "buffalo-lpv3-u2",
+    "vendor": "buffalo",
+    "model": "LPV3-U2 ＋ USB プリンタ",
+    "year": 2009,
+    "kind": "外付けプリントサーバー",
+    "covers": [
+      "プリントサーバー",
+      "LPD・RAW",
+      "SNMP なし"
+    ],
+    "net": {
+      "ports": [
+        80,
+        515,
+        9100
+      ],
+      "mdns": [
+        {
+          "service": "_printer._tcp",
+          "instance": "LPV3-U2",
+          "host": "LPV3-1A2B3C.local",
+          "port": 515,
+          "txt": {
+            "ty": "BUFFALO LPV3-U2",
+            "rp": "lp"
+          }
+        }
+      ]
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "mdns",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "linux-cups-share",
+    "vendor": "hp",
+    "model": "CUPS 共有（Raspberry Pi に HP LaserJet 1020）",
+    "year": 2022,
+    "kind": "Linux の共有プリンタ",
+    "covers": [
+      "CUPS が IPP Everywhere 相当で再共有",
+      "rp が printers/<名前>"
+    ],
+    "net": {
+      "ports": [
+        631
+      ],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "HP LaserJet 1020 @ raspberrypi",
+          "host": "raspberrypi.local",
+          "port": 631,
+          "txt": {
+            "ty": "HP LaserJet 1020",
+            "rp": "printers/HP_LaserJet_1020",
+            "pdl": "application/octet-stream,application/pdf,application/postscript,image/jpeg,image/png,image/pwg-raster,image/urf",
+            "URF": "DM3,FN3,IS1,MT1-2-3-5-12,OB10,PQ4,RS300,SRGB24,V1.4,W8"
+          }
+        }
+      ],
+      "ipp": {
+        "path": "printers/HP_LaserJet_1020",
+        "attrs": {
+          "printer-make-and-model": [
+            "HP LaserJet 1020, hpcups 3.22.10"
+          ],
+          "document-format-supported": [
+            "application/octet-stream",
+            "application/pdf",
+            "application/postscript",
+            "image/jpeg",
+            "image/png",
+            "image/pwg-raster",
+            "image/urf"
+          ]
+        }
+      }
+    },
+    "expect": {
+      "method": "ipp",
+      "driver": "Microsoft IPP Class Driver",
+      "sources": [
+        "mdns",
+        "port"
+      ]
+    }
+  },
+  {
+    "id": "wsd-only-sleeping",
+    "vendor": null,
+    "model": "スリープ中の複合機（WSD の代理応答だけ）",
+    "year": 2019,
+    "kind": "スリープ中",
+    "covers": [
+      "WSD の ProbeMatch だけ返り、メタデータ・ポートは応答しない"
+    ],
+    "net": {
+      "ports": [],
+      "wsd": {
+        "types": "wsdp:Device wprt:PrintDeviceType",
+        "manufacturer": "Canon",
+        "model": "LBP621C",
+        "noMetadata": true
+      }
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "wsd"
+      ],
+      "gap": "スリープ中は WSD の代理応答だけ。名前（IP のみ）もメーカーも分からない"
+    }
+  },
+  {
+    "id": "generic-port-only",
+    "vendor": null,
+    "model": "名前の分からない機械（9100 だけ開いている）",
+    "year": 2000,
+    "kind": "不明",
+    "covers": [
+      "探索プロトコルに何も答えない"
+    ],
+    "net": {
+      "ports": [
+        9100
+      ]
+    },
+    "expect": {
+      "method": "vendor",
+      "sources": [
+        "port"
+      ],
+      "gap": "機種が分からないので、手動で詳細設定するしかない"
+    }
+  }
+]

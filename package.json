@@ -1,0 +1,23 @@
+{
+  "name": "printer-setup",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "プリンタかんたん接続 — ネットワーク/USB のプリンタを探して接続までアシストする Windows アプリ",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icon": "tauri icon src-tauri/icons/app-icon.svg",
+    "build:msix": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-msix.ps1",
+    "screenshots": "node scripts/store-screenshots.mjs",
+    "mock": "cargo run --manifest-path src-tauri/Cargo.toml --example mock_printers",
+    "dev:mock": "set PRINTER_SETUP_MOCK=1&& tauri dev",
+    "licenses": "node scripts/gen-licenses.mjs",
+    "test": "node scripts/gen-licenses.mjs --check && cargo test --manifest-path src-tauri/Cargo.toml",
+    "test:install": "powershell -NoProfile -ExecutionPolicy Bypass -File tests/install-matrix.ps1",
+    "test:sim": "cargo test --manifest-path src-tauri/Cargo.toml simulator -- --ignored --nocapture"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

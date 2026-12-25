@@ -1,0 +1,117 @@
+[
+  {
+    "id": "hp-laserjet-pro-m404dn",
+    "vendor": "hp",
+    "model": "LaserJet Pro M404dn",
+    "year": 2019,
+    "kind": "モノクロレーザー",
+    "covers": ["IPP Everywhere（PDF・PWG）", "HP private MIB の 1284 ID", "WSD"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "HP LaserJet Pro M404dn (7A1B2C)", "host": "NPI7A1B2C.local", "port": 631,
+          "txt": { "ty": "HP LaserJet Pro M404dn", "rp": "ipp/print", "usb_MFG": "HP", "usb_MDL": "LaserJet Pro M404-M405", "pdl": "application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript,application/pdf,image/urf,image/pwg-raster,image/jpeg" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "HP", "model": "HP LaserJet Pro M404dn", "friendly": "HP LaserJet Pro M404dn (7A1B2C)" },
+      "snmp": { "version": "v2c", "sysDescr": "HP ETHERNET MULTI-ENVIRONMENT,ROM none,JETDIRECT,JD153,EEPROM JSI23900012,CIDATE 05/20/2019", "hrDeviceType": "printer", "hrDeviceDescr": "HP LaserJet Pro M404-M405", "prtName": "HP LaserJet Pro M404dn",
+        "deviceId": "MFG:HP;MDL:HP LaserJet Pro M404-M405;CMD:PJL,PCL,PCLXL,POSTSCRIPT,PDF,PWG,URF;CLS:PRINTER;DES:HP LaserJet Pro M404dn;" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["HP LaserJet Pro M404-M405"],
+        "document-format-supported": ["application/vnd.hp-PCL", "application/vnd.hp-PCLXL", "application/postscript", "application/pdf", "image/urf", "image/pwg-raster", "image/jpeg", "application/octet-stream"],
+        "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "hp-laserjet-4250-jetdirect",
+    "vendor": "hp",
+    "model": "LaserJet 4250（JetDirect 620n）",
+    "year": 2004,
+    "kind": "モノクロレーザー",
+    "covers": ["JetDirect の sysDescr", "IPP 1.1 のパスが /ipp", "1284 ID から PCL6", "_pdl-datastream"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "hp LaserJet 4250 (4A3B2C)", "host": "NPI4A3B2C.local", "port": 9100,
+        "txt": { "ty": "hp LaserJet 4250", "pdl": "application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript", "product": "(hp LaserJet 4250)" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "HP ETHERNET MULTI-ENVIRONMENT,ROM R.25.47,JETDIRECT,JD95,EEPROM R.25.49", "hrDeviceType": "printer", "hrDeviceDescr": "hp LaserJet 4250",
+        "deviceId": "MFG:Hewlett-Packard;CMD:PJL,MLC,BIDI-ECP,PCL,PCLXL,POSTSCRIPT;MDL:hp LaserJet 4250;CLS:PRINTER;DES:Hewlett-Packard LaserJet 4250;" },
+      "ipp": { "path": "ipp", "attrs": { "printer-make-and-model": ["hp LaserJet 4250"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "hp-laserjet-1020-usb",
+    "vendor": "hp",
+    "model": "LaserJet 1020（ホストベース）",
+    "year": 2005,
+    "kind": "モノクロレーザー（USB のみ）",
+    "covers": ["USB・ドライバ未導入", "ZjStream 独自方式"],
+    "usb": [
+      { "Name": "HP LaserJet 1020", "Manufacturer": "Hewlett-Packard", "Id": "USBPRINT\\HEWLETT-PACKARDHP_LA2B4F\\7&3C2D1E0F&0&USB001", "Error": 28, "Hw": "USBPRINT\\Hewlett-PackardHP_La2B4F", "Present": true }
+    ],
+    "expect": { "method": "usb-driver", "sources": ["usb"] }
+  },
+  {
+    "id": "hp-officejet-pro-9010",
+    "vendor": "hp",
+    "model": "OfficeJet Pro 9010",
+    "year": 2019,
+    "kind": "ビジネスインクジェット複合機",
+    "covers": ["IPP Everywhere", "WSD"],
+    "net": {
+      "ports": [80, 443, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "HP OfficeJet Pro 9010 series [5D6E7F]", "host": "HP5D6E7F.local", "port": 631,
+        "txt": { "ty": "HP OfficeJet Pro 9010 series", "rp": "ipp/print", "pdl": "application/vnd.hp-PCL,image/jpeg,application/PCLm,image/urf,image/pwg-raster,application/pdf" } } ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "HP", "model": "OfficeJet Pro 9010 series", "friendly": "HP OfficeJet Pro 9010 series [5D6E7F]" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["HP OfficeJet Pro 9010 series"],
+        "document-format-supported": ["application/vnd.hp-PCL", "image/jpeg", "application/PCLm", "image/urf", "image/pwg-raster", "application/pdf", "application/octet-stream"],
+        "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "port"] }
+  },
+  {
+    "id": "hp-designjet-t230",
+    "vendor": "hp",
+    "model": "DesignJet T230",
+    "year": 2018,
+    "kind": "大判プロッタ",
+    "covers": ["AirPrint だけの IPP（URF・JPEG）", "HP-GL/2・RTL"],
+    "net": {
+      "ports": [80, 443, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "HP DesignJet T230 [1A2B3C]", "host": "HP1A2B3C.local", "port": 631,
+        "txt": { "ty": "HP DesignJet T230", "rp": "ipp/print", "pdl": "application/octet-stream,image/urf,image/jpeg" } } ],
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["HP DesignJet T230"], "document-format-supported": ["application/octet-stream", "image/urf", "image/jpeg"] } }
+    },
+    "expect": { "method": "vendor", "sources": ["mdns", "port"] }
+  },
+  {
+    "id": "hp-jetdirect-300x-deskjet",
+    "vendor": "hp",
+    "model": "JetDirect 300X + DeskJet 970C",
+    "year": 1999,
+    "kind": "外付けプリントサーバー＋古いインクジェット",
+    "covers": ["外付けプリントサーバー", "SNMP v1・Host Resources MIB なし", "LPD キュー名 raw1", "SLP"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v1", "sysDescr": "HP ETHERNET MULTI-ENVIRONMENT,ROM H.07.15,JETDIRECT EX,JD33,EEPROM H.08.20",
+        "deviceId": "MFG:HEWLETT-PACKARD;MDL:DESKJET 970C;CMD:MLC,PCL,PML;CLASS:PRINTER;DESCRIPTION:Hewlett-Packard DeskJet 970C;" },
+      "other": ["SLP UDP 427"]
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "hp-laserjet-m507-ipps-only",
+    "vendor": "hp",
+    "model": "LaserJet Enterprise M507（平文 IPP 無効・IPPS だけ）",
+    "year": 2019,
+    "kind": "モノクロレーザー（セキュリティ設定済み）",
+    "covers": ["_ipps._tcp だけを広告", "631 / 9100 / 515 が閉じている"],
+    "net": {
+      "ports": [443],
+      "mdns": [ { "service": "_ipps._tcp", "instance": "HP LaserJet M507 [9C8B7A]", "host": "NPI9C8B7A.local", "port": 443,
+        "txt": { "ty": "HP LaserJet M507", "rp": "ipp/print", "pdl": "application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript,application/pdf,image/urf,image/pwg-raster" } } ]
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "ippTls": true, "sources": ["mdns"] }
+  }
+]

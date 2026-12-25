@@ -1,0 +1,121 @@
+[
+  {
+    "id": "kyocera-ecosys-p2135dn",
+    "vendor": "kyocera",
+    "model": "ECOSYS P2135dn",
+    "year": 2014,
+    "kind": "モノクロレーザー",
+    "covers": ["IPP 1.1 で PCL6 を広告", "KPDL（PostScript 互換）"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "Kyocera ECOSYS P2135dn", "host": "KM1A2B3C.local", "port": 9100,
+        "txt": { "ty": "Kyocera ECOSYS P2135dn", "pdl": "application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "KYOCERA Document Solutions Printing System", "hrDeviceType": "printer", "hrDeviceDescr": "ECOSYS P2135dn" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["Kyocera ECOSYS P2135dn"], "document-format-supported": ["application/octet-stream", "application/vnd.hp-PCL", "application/vnd.hp-PCLXL", "application/postscript"] } }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "kyocera-taskalfa-2553ci",
+    "vendor": "kyocera",
+    "model": "TASKalfa 2553ci",
+    "year": 2017,
+    "kind": "オフィス複合機",
+    "covers": ["IPP Everywhere（PDF）", "WSD"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "Kyocera TASKalfa 2553ci", "host": "KMA1B2C3.local", "port": 631,
+        "txt": { "ty": "Kyocera TASKalfa 2553ci", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/urf,image/jpeg,application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript" } } ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "Kyocera", "model": "TASKalfa 2553ci", "friendly": "Kyocera TASKalfa 2553ci" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["Kyocera TASKalfa 2553ci"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/urf", "image/jpeg", "application/vnd.hp-PCL", "application/vnd.hp-PCLXL", "application/postscript"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "port"] }
+  },
+  {
+    "id": "kyocera-fs-1020d-usb",
+    "vendor": "kyocera",
+    "model": "FS-1020D",
+    "year": 2003,
+    "kind": "モノクロレーザー（USB）",
+    "covers": ["USB・ドライバ未導入", "PRESCRIBE"],
+    "usb": [
+      { "Name": "Kyocera Mita FS-1020D", "Manufacturer": "Kyocera Mita", "Id": "USBPRINT\\KYOCERA_MITAFS-1020D4C5D\\7&1A2B3C4D&0&USB001", "Error": 28, "Present": true }
+    ],
+    "expect": { "method": "usb-driver", "sources": ["usb"] }
+  },
+  {
+    "id": "fujifilm-apeos-c2360",
+    "vendor": "fujifilm",
+    "model": "Apeos C2360",
+    "year": 2021,
+    "kind": "オフィス複合機",
+    "covers": ["IPP Everywhere", "WSD"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "FUJIFILM Apeos C2360", "host": "FF1A2B3C.local", "port": 631,
+        "txt": { "ty": "FUJIFILM Apeos C2360", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/pwg-raster,image/urf,image/jpeg,application/postscript,application/vnd.hp-PCLXL" } } ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "FUJIFILM", "model": "Apeos C2360", "friendly": "FUJIFILM Apeos C2360" },
+      "snmp": { "version": "v2c", "sysDescr": "FUJIFILM Apeos C2360; System 1.0.13", "hrDeviceType": "printer", "hrDeviceDescr": "FUJIFILM Apeos C2360" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["FUJIFILM Apeos C2360"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/pwg-raster", "image/urf", "image/jpeg", "application/postscript", "application/vnd.hp-PCLXL"], "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "fujixerox-docuprint-p350d",
+    "vendor": "fujifilm",
+    "model": "DocuPrint P350 d",
+    "year": 2013,
+    "kind": "モノクロレーザー（旧富士ゼロックス）",
+    "covers": ["旧ブランド名（FUJI XEROX）の検出", "PCL6"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "FUJI XEROX DocuPrint P350 d", "host": "FX1A2B3C.local", "port": 9100,
+        "txt": { "ty": "FUJI XEROX DocuPrint P350 d", "pdl": "application/postscript,application/vnd.hp-PCL,application/vnd.hp-PCLXL" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "FUJI XEROX DocuPrint P350 d; Net 7.48,ESS 201209140910,IOT 03.00.03", "hrDeviceType": "printer", "hrDeviceDescr": "FUJI XEROX DocuPrint P350 d" },
+      "ipp": { "path": "ipp", "attrs": { "printer-make-and-model": ["FUJI XEROX DocuPrint P350 d"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "fujixerox-docucentre-iv-c2260",
+    "vendor": "fujifilm",
+    "model": "DocuCentre-IV C2260（ART EX）",
+    "year": 2011,
+    "kind": "オフィス複合機（旧富士ゼロックス）",
+    "covers": ["ART EX 独自方式", "IPP なし"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "FUJI XEROX DocuCentre-IV C2260; ESS 1.120.0,IOT 2.4.0", "hrDeviceType": "printer", "hrDeviceDescr": "FUJI XEROX DocuCentre-IV C2260" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "sharp-mx-3661",
+    "vendor": "sharp",
+    "model": "MX-3661",
+    "year": 2019,
+    "kind": "オフィス複合機",
+    "covers": ["IPP Everywhere（PDF・PWG）", "WSD"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "SHARP MX-3661", "host": "SHARP1A2B3C.local", "port": 631,
+        "txt": { "ty": "SHARP MX-3661", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/pwg-raster,image/urf,image/jpeg,application/postscript,application/vnd.hp-PCLXL" } } ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "SHARP", "model": "MX-3661", "friendly": "SHARP MX-3661" },
+      "snmp": { "version": "v2c", "sysDescr": "SHARP MX-3661", "hrDeviceType": "printer", "hrDeviceDescr": "SHARP MX-3661" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["SHARP MX-3661"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/pwg-raster", "image/urf", "image/jpeg", "application/postscript", "application/vnd.hp-PCLXL"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "sharp-ar-n182-usb",
+    "vendor": "sharp",
+    "model": "AR-N182（SPLC）",
+    "year": 2012,
+    "kind": "小型複合機（USB・ホストベース）",
+    "covers": ["SPLC 独自方式", "USB・ドライバ未導入"],
+    "usb": [
+      { "Name": "SHARP AR-N182", "Manufacturer": "SHARP", "Id": "USBPRINT\\SHARPAR-N182E8F0\\7&2B3C4D5E&0&USB001", "Error": 28, "Present": true }
+    ],
+    "expect": { "method": "usb-driver", "sources": ["usb"] }
+  }
+]

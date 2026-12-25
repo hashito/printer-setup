@@ -1,0 +1,116 @@
+[
+  {
+    "id": "epson-ew-m752t",
+    "vendor": "epson",
+    "model": "EW-M752T",
+    "year": 2019,
+    "kind": "家庭用インクジェット複合機（エコタンク）",
+    "covers": ["mDNS", "IPP Everywhere", "WSD", "SNMP v2c", "ENPC（UDP 3289）"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "EPSON EW-M752T Series", "host": "EPSON1A2B3C.local", "port": 631,
+          "txt": { "ty": "EPSON EW-M752T Series", "rp": "ipp/print", "usb_MFG": "EPSON", "usb_MDL": "EW-M752T Series", "pdl": "application/octet-stream,image/pwg-raster,image/urf,image/jpeg", "URF": "CP1,MT1-3-8-10-11-12,PQ4-5,OB9,OFU0,RS360,SRGB24,W8,IS1,V1.4" } },
+        { "service": "_pdl-datastream._tcp", "instance": "EPSON EW-M752T Series", "host": "EPSON1A2B3C.local", "port": 9100, "txt": { "ty": "EPSON EW-M752T Series" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "EPSON", "model": "EW-M752T Series", "friendly": "EPSON EW-M752T Series" },
+      "snmp": { "version": "v2c", "sysDescr": "EPSON Built-in 11b/g/n Print Server", "hrDeviceType": "printer", "hrDeviceDescr": "EPSON EW-M752T Series", "prtName": "EW-M752T Series" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["EPSON EW-M752T Series"],
+        "document-format-supported": ["application/octet-stream", "image/pwg-raster", "image/urf", "image/jpeg"],
+        "ipp-features-supported": ["ipp-everywhere"] } },
+      "other": ["ENPC UDP 3289"]
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "epson-px-105-airprint-only",
+    "vendor": "epson",
+    "model": "PX-105",
+    "year": 2012,
+    "kind": "ビジネスインクジェット（Wi-Fi）",
+    "covers": ["AirPrint だけ（URF・JPEG）＝ Windows のドライバなし不可", "ESC/P-R"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "EPSON PX-105", "host": "EPSONPX105.local", "port": 631,
+          "txt": { "ty": "EPSON PX-105", "rp": "ipp/print", "pdl": "application/octet-stream,image/urf,image/jpeg", "URF": "CP1,MT1-3-8-10-11,PQ4-5,RS360,SRGB24,W8,V1.2" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "EPSON", "model": "PX-105", "friendly": "EPSON PX-105" },
+      "snmp": { "version": "v2c", "sysDescr": "EPSON Built-in 11b/g/n Print Server", "hrDeviceType": "printer", "hrDeviceDescr": "EPSON PX-105" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["EPSON PX-105"],
+        "document-format-supported": ["application/octet-stream", "image/urf", "image/jpeg"] } },
+      "other": ["ENPC UDP 3289"]
+    },
+    "expect": { "method": "vendor", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "epson-lp-s3250",
+    "vendor": "epson",
+    "model": "LP-S3250",
+    "year": 2015,
+    "kind": "A3 モノクロページプリンタ（ESC/Page）",
+    "covers": ["ESC/Page 独自方式", "IPP 1.1（octet-stream だけ）"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "EPSON", "model": "LP-S3250", "friendly": "EPSON LP-S3250" },
+      "snmp": { "version": "v2c", "sysDescr": "EPSON Built-in 10Base-T/100Base-TX/1000Base-T Print Server", "hrDeviceType": "printer", "hrDeviceDescr": "EPSON LP-S3250", "prtName": "LP-S3250" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["EPSON LP-S3250"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "vendor", "sources": ["wsd", "snmp", "port"] }
+  },
+  {
+    "id": "epson-lp-8400-lpr-only",
+    "vendor": "epson",
+    "model": "LP-8400（Type-B ネットワークボード）",
+    "year": 1999,
+    "kind": "A3 モノクロページプリンタ",
+    "covers": ["LPR だけ", "SNMP v1 で Host Resources MIB なし（sysDescr だけ）"],
+    "net": {
+      "ports": [515],
+      "snmp": { "version": "v1", "sysDescr": "EPSON Type-B 10Base-T/100Base-TX Print Server" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "epson-tm-t88vi",
+    "vendor": "epson",
+    "model": "TM-T88VI",
+    "year": 2016,
+    "kind": "レシートプリンタ（ESC/POS）",
+    "covers": ["_pdl-datastream だけの Bonjour", "ESC/POS"],
+    "net": {
+      "ports": [80, 443, 9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "TM-T88VI", "host": "TM-T88VI.local", "port": 9100, "txt": { "ty": "EPSON TM-T88VI" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "TM-T88VI", "hrDeviceType": "printer", "hrDeviceDescr": "EPSON TM-T88VI" }
+    },
+    "expect": { "method": "vendor", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "epson-pm-a920-enpc",
+    "vendor": "epson",
+    "model": "PM-A920（ENPC・SNMP v1）",
+    "year": 2006,
+    "kind": "家庭用インクジェット複合機（有線 LAN）",
+    "covers": ["ENPC 世代の古いインクジェット", "SNMP v1・sysDescr がプリントサーバー名"],
+    "net": {
+      "ports": [80, 515],
+      "snmp": { "version": "v1", "sysDescr": "EPSON Built-in 10Base-T/100Base-TX Print Server", "hrDeviceType": "printer", "hrDeviceDescr": "EPSON PM-A920" },
+      "other": ["ENPC UDP 3289"]
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "epson-ew-m873t-ippusb",
+    "vendor": "epson",
+    "model": "EW-M873T（USB 接続・IPP over USB）",
+    "year": 2021,
+    "kind": "家庭用インクジェット複合機",
+    "covers": ["IPP over USB（Class 07 / Prot 04）"],
+    "usb": [
+      { "Name": "EPSON EW-M873T Series", "Manufacturer": "EPSON", "Id": "USB\\VID_04B8&PID_1186&MI_00\\6&1A2B3C4D&0&0000", "Error": 0, "Compat": "USB\\Class_07&SubClass_01&Prot_04 | USB\\Class_07&SubClass_01 | USB\\Class_07", "Present": true }
+    ],
+    "expect": { "method": "usb-ready", "sources": ["usb"] }
+  }
+]

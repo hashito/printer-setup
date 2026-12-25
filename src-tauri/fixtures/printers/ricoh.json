@@ -1,0 +1,77 @@
+[
+  {
+    "id": "ricoh-im-c3000",
+    "vendor": "ricoh",
+    "model": "IM C3000",
+    "year": 2019,
+    "kind": "オフィス複合機",
+    "covers": ["IPP Everywhere", "RPCS・PCL6・PS3"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "RICOH IM C3000 [00A1B2]", "host": "RNP00A1B2.local", "port": 631,
+        "txt": { "ty": "RICOH IM C3000", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/urf,image/pwg-raster,image/jpeg,application/postscript,application/vnd.hp-PCLXL" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "RICOH IM C3000 1.10 / RICOH Network Printer C model / RICOH Network Scanner C model / RICOH Network Facsimile C model", "hrDeviceType": "printer", "hrDeviceDescr": "RICOH IM C3000", "prtName": "RICOH IM C3000" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["RICOH IM C3000"],
+        "document-format-supported": ["application/octet-stream", "application/pdf", "image/urf", "image/pwg-raster", "image/jpeg", "application/postscript", "application/vnd.hp-PCLXL"],
+        "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "ricoh-aficio-mp-c3001-installed",
+    "vendor": "ricoh",
+    "model": "imagio MP C3001（メーカー製ドライバ導入済み）",
+    "year": 2010,
+    "kind": "オフィス複合機",
+    "covers": ["入っているメーカー製ドライバを使う", "IPP 1.1（octet-stream）"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "RICOH Aficio MP C3001 1.03 / RICOH Network Printer C model / RICOH Network Scanner C model", "hrDeviceType": "printer", "hrDeviceDescr": "RICOH Aficio MP C3001" },
+      "ipp": { "path": "printer", "attrs": { "printer-make-and-model": ["RICOH Aficio MP C3001"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "installedDrivers": ["RICOH imagio MP C3001 RPCS"],
+    "expect": { "method": "raw", "driver": "RICOH imagio MP C3001 RPCS", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "ricoh-ipsio-sp-c250l",
+    "vendor": "ricoh",
+    "model": "IPSiO SP C250L（DDST）",
+    "year": 2014,
+    "kind": "小型カラーレーザー（ホストベース）",
+    "covers": ["DDST 独自方式", "WSD"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "RICOH", "model": "SP C250L", "friendly": "RICOH SP C250L" },
+      "snmp": { "version": "v2c", "sysDescr": "RICOH SP C250L 1.01 / RICOH Network Printer D model", "hrDeviceType": "printer", "hrDeviceDescr": "RICOH SP C250L" },
+      "ipp": { "path": "printer", "attrs": { "printer-make-and-model": ["RICOH SP C250L"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "vendor", "sources": ["wsd", "snmp", "port"] }
+  },
+  {
+    "id": "ricoh-imagio-neo-c325",
+    "vendor": "ricoh",
+    "model": "imagio Neo C325（RPCS）",
+    "year": 2003,
+    "kind": "オフィス複合機（古い世代）",
+    "covers": ["SNMP v1", "IPP なし", "RPCS 独自方式"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v1", "sysDescr": "RICOH imagio Neo C325 1.08 / RICOH Network Printer C model", "hrDeviceType": "printer", "hrDeviceDescr": "RICOH imagio Neo C325" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "ricoh-community-changed",
+    "vendor": null,
+    "model": "RICOH 複合機（SNMP コミュニティ名を変更済み）",
+    "year": 2016,
+    "kind": "オフィス複合機（セキュリティ設定済み）",
+    "covers": ["SNMP が public で答えない", "Bonjour・WSD 無効", "ポートだけで見つかる"],
+    "net": {
+      "ports": [515, 9100],
+      "snmp": { "version": "v2c", "community": "ricoh-secret", "sysDescr": "RICOH MP C3504 1.00", "hrDeviceType": "printer" }
+    },
+    "expect": { "method": "vendor", "sources": ["port"], "gap": "名前もメーカーも分からない（IP だけ）。SNMP のコミュニティ名を入力できる欄が未実装" }
+  }
+]

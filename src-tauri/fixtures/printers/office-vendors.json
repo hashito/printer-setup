@@ -1,0 +1,213 @@
+[
+  {
+    "id": "oki-c844dnw",
+    "vendor": "oki",
+    "model": "C844dnw",
+    "year": 2018,
+    "kind": "A3 カラーレーザー",
+    "covers": ["IPP（PDF あり）", "PCL6・PS"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "OKI-C844-1A2B3C", "host": "OKI-C844-1A2B3C.local", "port": 631,
+        "txt": { "ty": "OKI DATA CORP C844", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/urf,application/postscript,application/vnd.hp-PCLXL" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "OKI OkiLAN 8700e Rev.A1.00 10/100/1000BASE Ethernet PrintServer: Attached to C844 Rev.A1.00", "hrDeviceType": "printer", "hrDeviceDescr": "OKI DATA CORP C844" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["OKI DATA CORP C844"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/urf", "application/postscript", "application/vnd.hp-PCLXL"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "oki-microline-8480su2",
+    "vendor": "oki",
+    "model": "MICROLINE 8480SU2-R（LAN カード）",
+    "year": 2008,
+    "kind": "ドットインパクトプリンタ（伝票）",
+    "covers": ["ドットインパクト", "SNMP v1・Host Resources MIB なし"],
+    "net": {
+      "ports": [515, 9100],
+      "snmp": { "version": "v1", "sysDescr": "OKI MICROLINE 8480SU2-R OkiLAN 6200e" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "konica-bizhub-c360i",
+    "vendor": "konica",
+    "model": "bizhub C360i",
+    "year": 2019,
+    "kind": "オフィス複合機",
+    "covers": ["IPP Everywhere"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "KONICA MINOLTA bizhub C360i", "host": "KMBT1A2B3C.local", "port": 631,
+        "txt": { "ty": "KONICA MINOLTA bizhub C360i", "rp": "ipp", "pdl": "application/octet-stream,application/pdf,image/pwg-raster,image/urf,image/jpeg,application/postscript,application/vnd.hp-PCLXL" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "KONICA MINOLTA bizhub C360i", "hrDeviceType": "printer", "hrDeviceDescr": "KONICA MINOLTA bizhub C360i" },
+      "ipp": { "path": "ipp", "attrs": { "printer-make-and-model": ["KONICA MINOLTA bizhub C360i"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/pwg-raster", "image/urf", "image/jpeg", "application/postscript", "application/vnd.hp-PCLXL"], "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "konica-bizhub-c220",
+    "vendor": "konica",
+    "model": "bizhub C220",
+    "year": 2009,
+    "kind": "オフィス複合機",
+    "covers": ["_pdl-datastream の pdl から PCL6", "IPP 1.1（octet-stream）"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "KONICA MINOLTA bizhub C220", "host": "KMBT9A8B7C.local", "port": 9100,
+        "txt": { "ty": "KONICA MINOLTA bizhub C220", "pdl": "application/vnd.hp-PCL,application/vnd.hp-PCLXL,application/postscript" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "KONICA MINOLTA bizhub C220", "hrDeviceType": "printer", "hrDeviceDescr": "KONICA MINOLTA bizhub C220" },
+      "ipp": { "path": "ipp", "attrs": { "printer-make-and-model": ["KONICA MINOLTA bizhub C220"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "toshiba-e-studio-2010ac",
+    "vendor": "toshiba",
+    "model": "e-STUDIO2010AC",
+    "year": 2020,
+    "kind": "オフィス複合機",
+    "covers": ["IPP（PDF・PWG）"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "TOSHIBA e-STUDIO2010AC", "host": "MFP1A2B3C.local", "port": 631,
+        "txt": { "ty": "TOSHIBA e-STUDIO2010AC", "rp": "Print", "pdl": "application/octet-stream,application/pdf,image/pwg-raster,image/urf,image/jpeg" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "TOSHIBA e-STUDIO2010AC", "hrDeviceType": "printer", "hrDeviceDescr": "TOSHIBA e-STUDIO2010AC" },
+      "ipp": { "path": "Print", "attrs": { "printer-make-and-model": ["TOSHIBA e-STUDIO2010AC"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/pwg-raster", "image/urf", "image/jpeg"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "toshiba-e-studio-451c",
+    "vendor": "toshiba",
+    "model": "e-STUDIO451C",
+    "year": 2006,
+    "kind": "オフィス複合機（古い世代）",
+    "covers": ["SNMP v1", "IPP 1.1（octet-stream）・パスが独自"],
+    "net": {
+      "ports": [80, 515, 631, 9100],
+      "snmp": { "version": "v1", "sysDescr": "TOSHIBA e-STUDIO451C", "hrDeviceType": "printer", "hrDeviceDescr": "TOSHIBA e-STUDIO451C" },
+      "ipp": { "path": "Print", "attrs": { "printer-make-and-model": ["TOSHIBA e-STUDIO451C"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "lexmark-ms521dn",
+    "vendor": "lexmark",
+    "model": "MS521dn",
+    "year": 2019,
+    "kind": "モノクロレーザー",
+    "covers": ["IPP Everywhere"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "Lexmark MS521dn", "host": "ET0021B7A1B2C3.local", "port": 631,
+        "txt": { "ty": "Lexmark MS521dn", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/pwg-raster,image/urf,application/postscript,application/vnd.hp-PCL" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "Lexmark MS521dn version MSNGM.074.264 kernel 4.11.12 All-N-1", "hrDeviceType": "printer", "hrDeviceDescr": "Lexmark MS521dn" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["Lexmark MS521dn"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/pwg-raster", "image/urf", "application/postscript", "application/vnd.hp-PCL"], "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "lexmark-optra-t612",
+    "vendor": "lexmark",
+    "model": "Optra T612",
+    "year": 1999,
+    "kind": "モノクロレーザー（古い世代）",
+    "covers": ["SNMP v1", "IPP なし"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v1", "sysDescr": "Lexmark Optra T612 version 2.46 kernel 2.0.33 All-N-1", "hrDeviceType": "printer", "hrDeviceDescr": "Lexmark Optra T612" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"], "gap": "PDL（PCL5e / PS）を SNMP から判定できず、標準ドライバを提案できない" }
+  },
+  {
+    "id": "xerox-versalink-c405",
+    "vendor": "xerox",
+    "model": "VersaLink C405",
+    "year": 2017,
+    "kind": "カラー複合機",
+    "covers": ["IPP Everywhere", "WSD"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [ { "service": "_ipp._tcp", "instance": "Xerox VersaLink C405 (1A:2B:3C)", "host": "XRX9C934E1A2B3C.local", "port": 631,
+        "txt": { "ty": "Xerox VersaLink C405", "rp": "ipp/print", "pdl": "application/octet-stream,application/pdf,image/pwg-raster,image/urf,image/jpeg,application/postscript,application/vnd.hp-PCL" } } ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "Xerox", "model": "VersaLink C405", "friendly": "Xerox VersaLink C405" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["Xerox VersaLink C405"], "document-format-supported": ["application/octet-stream", "application/pdf", "image/pwg-raster", "image/urf", "image/jpeg", "application/postscript", "application/vnd.hp-PCL"], "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "port"] }
+  },
+  {
+    "id": "xerox-phaser-6000-usb",
+    "vendor": "xerox",
+    "model": "Phaser 6000（ホストベース）",
+    "year": 2010,
+    "kind": "小型カラーレーザー（USB）",
+    "covers": ["USB・ドライバ未導入"],
+    "usb": [ { "Name": "Xerox Phaser 6000B", "Manufacturer": "Xerox", "Id": "USBPRINT\\XEROXPHASER_6000B1F2E\\7&1B2C3D4E&0&USB001", "Error": 28, "Present": true } ],
+    "expect": { "method": "usb-driver", "sources": ["usb"] }
+  },
+  {
+    "id": "nec-color-multiwriter-5750c",
+    "vendor": "nec",
+    "model": "Color MultiWriter 5750C",
+    "year": 2012,
+    "kind": "A4 カラーレーザー",
+    "covers": ["PostScript → Microsoft PS Class Driver"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "mdns": [ { "service": "_pdl-datastream._tcp", "instance": "NEC Color MultiWriter 5750C", "host": "NEC5750C.local", "port": 9100, "txt": { "ty": "NEC Color MultiWriter 5750C", "pdl": "application/postscript" } } ],
+      "snmp": { "version": "v2c", "sysDescr": "NEC Color MultiWriter 5750C", "hrDeviceType": "printer", "hrDeviceDescr": "NEC Color MultiWriter 5750C" }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PS Class Driver", "sources": ["mdns", "snmp", "port"] }
+  },
+  {
+    "id": "nec-multiwriter-8250n",
+    "vendor": "nec",
+    "model": "MultiWriter 8250N（NPDL2）",
+    "year": 2009,
+    "kind": "モノクロレーザー",
+    "covers": ["NPDL 独自方式", "SNMP v1"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v1", "sysDescr": "NEC MultiWriter 8250N", "hrDeviceType": "printer", "hrDeviceDescr": "NEC MultiWriter 8250N" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "riso-comcolor-ft5430",
+    "vendor": "riso",
+    "model": "ComColor FT5430",
+    "year": 2016,
+    "kind": "高速インクジェット",
+    "covers": ["RISO 独自方式", "IPP 1.1（octet-stream）"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "RISO ComColor FT5430", "hrDeviceType": "printer", "hrDeviceDescr": "RISO ComColor FT5430" },
+      "ipp": { "path": "ipp/print", "attrs": { "printer-make-and-model": ["RISO ComColor FT5430"], "document-format-supported": ["application/octet-stream"] } }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "panasonic-kx-mb2030-usb",
+    "vendor": "panasonic",
+    "model": "KX-MB2030（GDI）",
+    "year": 2010,
+    "kind": "小型複合機（USB）",
+    "covers": ["配布終了メーカー（リンク無し）", "USB・ドライバ未導入"],
+    "usb": [ { "Name": "Panasonic KX-MB2030", "Manufacturer": "Panasonic", "Id": "USBPRINT\\PANASONICKX-MB20309C1A\\7&1C2D3E4F&0&USB001", "Error": 28, "Present": true } ],
+    "expect": { "method": "usb-driver", "sources": ["usb"] }
+  },
+  {
+    "id": "muratec-mfx-c3400",
+    "vendor": "muratec",
+    "model": "MFX-C3400",
+    "year": 2015,
+    "kind": "オフィス複合機",
+    "covers": ["HP private MIB の 1284 ID から PCL6"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "MURATEC MFX-C3400", "hrDeviceType": "printer", "hrDeviceDescr": "MURATEC MFX-C3400",
+        "deviceId": "MFG:MURATEC;CMD:PJL,PCLXL,PCL,POSTSCRIPT;MDL:MFX-C3400;CLS:PRINTER;" }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["snmp", "port"] }
+  }
+]

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "canon-pixma-ts8330",
+    "vendor": "canon",
+    "model": "PIXMA TS8330",
+    "year": 2019,
+    "kind": "家庭用インクジェット複合機",
+    "covers": ["mDNS _ipp/_ipps", "IPP Everywhere（PWG Raster）", "WSD", "SNMP v2c", "BJNP（UDP 8611）"],
+    "net": {
+      "ports": [80, 443, 631],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "Canon TS8300 series", "host": "CanonTS8300.local", "port": 631,
+          "txt": { "ty": "Canon TS8300 series", "rp": "ipp/print", "usb_MFG": "Canon", "usb_MDL": "TS8300 series", "pdl": "application/octet-stream,image/urf,image/pwg-raster,image/jpeg", "URF": "CP1,MT1-2-8-9-10-11,OB9,OFU0,PQ3-4-5,RS300-600,SRGB24,W8,DM1,IS1-7-4,V1.4", "Color": "T", "Duplex": "T", "adminurl": "http://CanonTS8300.local/" } },
+        { "service": "_ipps._tcp", "instance": "Canon TS8300 series", "host": "CanonTS8300.local", "port": 443,
+          "txt": { "ty": "Canon TS8300 series", "rp": "ipp/print", "pdl": "application/octet-stream,image/urf,image/pwg-raster,image/jpeg" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "Canon", "model": "TS8300 series", "friendly": "Canon TS8300 series" },
+      "snmp": { "version": "v2c", "sysDescr": "Canon TS8300 series", "sysName": "CanonTS8300", "hrDeviceType": "printer", "hrDeviceDescr": "Canon TS8300 series", "prtName": "Canon TS8300 series" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["Canon TS8300 series"],
+        "document-format-supported": ["application/octet-stream", "image/urf", "image/pwg-raster", "image/jpeg"],
+        "ipp-features-supported": ["ipp-everywhere"],
+        "ipp-versions-supported": ["1.0", "1.1", "2.0"] } },
+      "other": ["BJNP UDP 8611/8612"]
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "canon-satera-lbp621c",
+    "vendor": "canon",
+    "model": "Satera LBP621C",
+    "year": 2019,
+    "kind": "小型カラーレーザー",
+    "covers": ["IPP Everywhere / Mopria", "RAW 9100", "LPD", "WSD", "SNMP v2c"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "mdns": [
+        { "service": "_ipp._tcp", "instance": "Canon LBP621C", "host": "Canon-LBP621C.local", "port": 631,
+          "txt": { "ty": "Canon LBP621C", "rp": "ipp/print", "pdl": "application/octet-stream,image/urf,image/pwg-raster", "usb_MFG": "Canon", "usb_MDL": "LBP621C" } }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType", "manufacturer": "Canon", "model": "LBP621C", "friendly": "Canon LBP621C" },
+      "snmp": { "version": "v2c", "sysDescr": "Canon LBP621C /P", "hrDeviceType": "printer", "hrDeviceDescr": "Canon LBP621C", "prtName": "Canon LBP621C" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["Canon LBP621C"],
+        "document-format-supported": ["application/octet-stream", "image/urf", "image/pwg-raster"],
+        "ipp-features-supported": ["ipp-everywhere"] } }
+    },
+    "expect": { "method": "ipp", "driver": "Microsoft IPP Class Driver", "sources": ["mdns", "wsd", "snmp", "port"] }
+  },
+  {
+    "id": "canon-iradv-c5535",
+    "vendor": "canon",
+    "model": "imageRUNNER ADVANCE C5535 III（PCL オプション付き・Bonjour 無効）",
+    "year": 2017,
+    "kind": "オフィス複合機",
+    "covers": ["Bonjour 無効の社内機", "AirPrint だけ（URF のみ）の IPP", "PCL6 → Microsoft PCL6 Class Driver"],
+    "net": {
+      "ports": [80, 443, 515, 631, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "Canon iR-ADV C5535 III /P", "hrDeviceType": "printer", "hrDeviceDescr": "Canon iR-ADV C5535 III", "prtName": "Canon iR-ADV C5535 III" },
+      "ipp": { "path": "ipp/print", "attrs": {
+        "printer-make-and-model": ["Canon iR-ADV C5535 III"],
+        "document-format-supported": ["application/octet-stream", "image/urf", "application/vnd.hp-PCLXL", "application/vnd.hp-PCL"] } }
+    },
+    "expect": { "method": "raw", "driver": "Microsoft PCL6 Class Driver", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "canon-lbp3300-usb",
+    "vendor": "canon",
+    "model": "LBP3300（CAPT・ホストベース）",
+    "year": 2005,
+    "kind": "モノクロレーザー（USB のみ）",
+    "covers": ["USB 親子デバイス", "ドライバ未導入（コード 28）", "CAPT 独自方式"],
+    "usb": [
+      { "Name": "Canon LBP3300", "Manufacturer": "(標準 USB ホスト コントローラー)", "Id": "USB\\VID_04A9&PID_266A\\0000A1B2C3D4", "Error": 0, "Compat": "USB\\Class_07&SubClass_01&Prot_02 | USB\\Class_07&SubClass_01 | USB\\Class_07", "Present": true },
+      { "Name": "Canon LBP3300", "Manufacturer": "Canon", "Id": "USBPRINT\\CANONLBP33001C47\\7&2A1B3C4D&0&USB001", "Error": 28, "Hw": "USBPRINT\\CanonLBP33001C47 | CanonLBP33001C47", "Present": true }
+    ],
+    "expect": { "method": "usb-driver", "sources": ["usb"] }
+  },
+  {
+    "id": "canon-lbp1910-lips",
+    "vendor": "canon",
+    "model": "LBP-1910（LIPS IV）",
+    "year": 2001,
+    "kind": "A3 モノクロレーザー（ネットワークボード）",
+    "covers": ["SNMP v1 だけ", "LIPS 独自方式", "IPP・mDNS・WSD なし"],
+    "net": {
+      "ports": [80, 515, 9100],
+      "snmp": { "version": "v1", "sysDescr": "Canon LBP-1910 /P", "hrDeviceType": "printer", "hrDeviceDescr": "Canon LBP-1910" }
+    },
+    "expect": { "method": "vendor", "sources": ["snmp", "port"] }
+  },
+  {
+    "id": "canon-pixma-mp640-bjnp",
+    "vendor": "canon",
+    "model": "PIXMA MP640（BJNP のみの想定）",
+    "year": 2009,
+    "kind": "家庭用インクジェット複合機（Wi-Fi）",
+    "covers": ["Canon BJNP だけで見える古いインクジェット"],
+    "note": "印刷・探索とも BJNP（UDP 8611/8612・TCP 8611）だけで、SNMP・mDNS・WSD に答えない想定",
+    "net": { "ports": [], "other": ["BJNP UDP 8611/8612"] },
+    "expect": { "found": false, "gap": "Canon BJNP の探索が未実装（第2段）" }
+  },
+  {
+    "id": "canon-pixma-ip2700-usb",
+    "vendor": "canon",
+    "model": "PIXMA iP2700",
+    "year": 2010,
+    "kind": "家庭用インクジェット（USB・ドライバ導入済み）",
+    "covers": ["USB・ドライバ導入済み"],
+    "usb": [
+      { "Name": "Canon iP2700 series", "Manufacturer": "Canon", "Id": "USBPRINT\\CANONIP2700_SERIES5A3B\\7&1F2E3D4C&0&USB002", "Error": 0, "Hw": "USBPRINT\\CanoniP2700_series5A3B", "Present": true }
+    ],
+    "expect": { "method": "usb-ready", "sources": ["usb"] }
+  },
+  {
+    "id": "canon-selphy-cp1300-bt",
+    "vendor": "canon",
+    "model": "SELPHY CP1300（Bluetooth の想定）",
+    "year": 2017,
+    "kind": "写真プリンタ",
+    "covers": ["Bluetooth（BTHENUM）"],
+    "usb": [
+      { "Name": "Canon SELPHY CP1300", "Manufacturer": "Canon", "Id": "BTHENUM\\{00001126-0000-1000-8000-00805F9B34FB}_LOCALMFG&0002\\7&3A2B1C0D&0&00AABBCCDDEE_C00000000", "Error": 0, "Present": true }
+    ],
+    "expect": { "method": "usb-ready", "sources": ["bluetooth"] }
+  }
+]

@@ -1,0 +1,438 @@
+[
+  {
+    "id": "hp-laserjet-mfp-m28w",
+    "vendor": "hp",
+    "model": "LaserJet MFP M28w",
+    "year": 2018,
+    "kind": "小型モノクロレーザー複合機（Wi-Fi）",
+    "covers": ["eSCL がポート 8080", "TXT の uuid が小文字", "mDNS の Scan=T", "WSD の印刷とスキャンが別の Types"],
+    "note": "TXT は docs/research/scan-protocols.md 2.2 の実機ダンプ（2019-01）",
+    "net": {
+      "ports": [80, 631, 8080, 9100],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "HP LaserJet MFP M28-M31",
+          "host": "NPI4FA59A.local",
+          "port": 631,
+          "txt": { "ty": "HP LaserJet MFP M28-M31", "rp": "ipp/print", "usb_MFG": "HP", "usb_MDL": "HP LaserJet MFP M28-M31", "pdl": "application/octet-stream,image/pwg-raster,image/urf,application/pdf", "Scan": "T", "Fax": "F" }
+        },
+        {
+          "service": "_uscan._tcp",
+          "instance": "HP LaserJet MFP M28-M31",
+          "host": "NPI4FA59A.local",
+          "port": 8080,
+          "txt": { "note": "", "duplex": "F", "is": "platen", "cs": "color,grayscale", "pdl": "application/pdf,image/jpeg", "uuid": "564e4333-4b34-3438-3737-84a93e4fa59a", "rs": "eSCL", "vers": "2.63", "usb_MDL": "HP LaserJet MFP M28-M31", "usb_MFG": "HP", "mdl": "LaserJet MFP M28-M31", "mfg": "HP", "ty": "HP LaserJet MFP M28-M31", "adminurl": "http://NPI4FA59A.local.", "txtvers": "1" }
+        }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "HP", "model": "LaserJet MFP M28-M31" },
+      "ipp": {
+        "path": "ipp/print",
+        "attrs": {
+          "printer-make-and-model": ["HP LaserJet MFP M28-M31"],
+          "document-format-supported": ["application/octet-stream", "image/pwg-raster", "image/urf", "application/pdf"],
+          "ipp-features-supported": ["ipp-everywhere"]
+        }
+      },
+      "escl": {
+        "port": 8080,
+        "caps": { "version": "2.63", "makeAndModel": "HP LaserJet MFP M28-M31", "uuid": "564e4333-4b34-3438-3737-84a93e4fa59a", "sources": ["platen"], "colorModes": ["Grayscale8", "RGB24"] }
+      }
+    },
+    "expect": {
+      "method": "ipp",
+      "driver": "Microsoft IPP Class Driver",
+      "functions": ["print", "scan"],
+      "sources": ["mdns", "wsd"],
+      "scan": { "method": "escl", "protocols": ["eSCL", "WSD Scan"], "sources": ["原稿台"], "oldWindows": "wsd" }
+    }
+  },
+  {
+    "id": "xerox-c235",
+    "vendor": "xerox",
+    "model": "C235 Color MFP",
+    "year": 2021,
+    "kind": "カラーレーザー複合機（Lexmark OEM）",
+    "covers": ["eSCL vers=2.8", "Mopria スキャン認証", "原稿台と ADF"],
+    "net": {
+      "ports": [80, 631, 9100],
+      "mdns": [
+        {
+          "service": "_uscan._tcp",
+          "instance": "Xerox C235 Color MFP",
+          "host": "MARCO-XEROXc235.local",
+          "port": 80,
+          "txt": { "vers": "2.8", "usb_MFG": "Xerox", "usb_MDL": "Xerox(R) C235 Color MFP", "ty": "Xerox Xerox(R) C235 Color MFP", "rs": "eSCL", "pdl": "application/pdf,image/jpeg", "note": "", "mopria-certified-scan": "1.3", "is": "platen,adf", "duplex": "F", "cs": "color,grayscale", "UUID": "3fa14fb1-bdcd-437e-ae4f-416fed012feb", "txtvers": "1" }
+        },
+        {
+          "service": "_ipp._tcp",
+          "instance": "Xerox C235 Color MFP",
+          "host": "MARCO-XEROXc235.local",
+          "port": 631,
+          "txt": { "ty": "Xerox(R) C235 Color MFP", "rp": "ipp/print", "pdl": "application/pdf,image/pwg-raster,image/urf", "Scan": "T" }
+        }
+      ],
+      "ipp": {
+        "path": "ipp/print",
+        "attrs": {
+          "printer-make-and-model": ["Xerox(R) C235 Color MFP"],
+          "document-format-supported": ["application/pdf", "image/pwg-raster", "image/urf"],
+          "ipp-features-supported": ["ipp-everywhere"]
+        }
+      },
+      "escl": {
+        "port": 80,
+        "caps": { "version": "2.8", "makeAndModel": "Xerox C235 Color MFP", "sources": ["platen", "adf"] }
+      }
+    },
+    "expect": {
+      "method": "ipp",
+      "functions": ["print", "scan"],
+      "scan": { "method": "escl", "protocols": ["eSCL"], "sources": ["原稿台", "ADF"], "oldWindows": "vendor" }
+    }
+  },
+  {
+    "id": "canon-satera-mf642cdw",
+    "vendor": "canon",
+    "model": "Satera MF642Cdw",
+    "year": 2019,
+    "kind": "カラーレーザー複合機",
+    "covers": ["mDNS Scan=T Fax=T", "_scanner._tcp（MFNP 8610）", "eSCL ポート 80"],
+    "net": {
+      "ports": [80, 631, 9100, 515],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "Canon MF642C/643C/644C",
+          "host": "Canon1A2B3C.local",
+          "port": 631,
+          "txt": { "ty": "Canon MF642C/643C/644C", "rp": "ipp/print", "usb_MFG": "Canon", "usb_MDL": "MF642C/643C/644C", "pdl": "application/octet-stream,image/urf,image/pwg-raster,application/pdf", "Scan": "T", "Fax": "T", "rfo": "ipp/faxout" }
+        },
+        {
+          "service": "_uscan._tcp",
+          "instance": "Canon MF642C/643C/644C",
+          "host": "Canon1A2B3C.local",
+          "port": 80,
+          "txt": { "usb_MFG": "Canon", "mopria-certified-scan": "1.2", "duplex": "F", "is": "platen,adf", "cs": "color,grayscale", "rs": "eSCL", "vers": "2.63", "ty": "Canon MF642C/643C/644C" }
+        },
+        {
+          "service": "_scanner._tcp",
+          "instance": "Canon MF642C/643C/644C",
+          "host": "Canon1A2B3C.local",
+          "port": 8610,
+          "txt": {}
+        }
+      ],
+      "ipp": {
+        "path": "ipp/print",
+        "attrs": {
+          "printer-make-and-model": ["Canon MF642C/643C/644C"],
+          "document-format-supported": ["application/octet-stream", "image/urf", "image/pwg-raster", "application/pdf"],
+          "ipp-features-supported": ["ipp-everywhere"]
+        }
+      },
+      "escl": {
+        "port": 80,
+        "caps": { "makeAndModel": "Canon MF642C/643C/644C", "sources": ["platen", "adf"] }
+      },
+      "other": ["MFNP（TCP/UDP 8610）"]
+    },
+    "expect": {
+      "method": "ipp",
+      "functions": ["print", "scan", "fax"],
+      "scan": { "method": "escl", "protocols": ["eSCL", "Bonjour スキャナ"], "sources": ["原稿台", "ADF"] }
+    }
+  },
+  {
+    "id": "hp-pagewide-pro-477dw",
+    "vendor": "hp",
+    "model": "PageWide Pro 477dw MFP",
+    "year": 2015,
+    "kind": "業務用インクジェット複合機",
+    "covers": ["mDNS に _uscan が無くてもポート 80 の eSCL を見つける", "両面 ADF", "pwg:Version 2.5"],
+    "note": "ScannerCapabilities は docs/research/scan-protocols.md 3.4 の実機（ファーム 2021-10）を短くしたもの",
+    "net": {
+      "ports": [80, 631, 9100],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "HP", "model": "PageWide Pro 477dw MFP" },
+      "snmp": { "version": "v2c", "sysDescr": "HP ETHERNET MULTI-ENVIRONMENT", "hrDeviceType": "printer", "hrDeviceDescr": "HP PageWide Pro 477dw MFP", "prtName": "HP PageWide Pro 477dw MFP" },
+      "escl": {
+        "port": 80,
+        "caps": { "version": "2.5", "makeAndModel": "HP PageWide Pro 477dw MFP", "sources": ["platen", "adf", "adf-duplex"], "colorModes": ["Grayscale8", "RGB24"], "formats": ["application/octet-stream", "image/jpeg", "application/pdf"], "resolutions": [75, 100, 150, 200, 300, 400, 600, 1200] }
+      }
+    },
+    "expect": {
+      "functions": ["print", "scan"],
+      "sources": ["wsd", "snmp"],
+      "scan": { "method": "escl", "protocols": ["eSCL", "WSD Scan"], "sources": ["原稿台", "ADF", "ADF（両面）"] }
+    }
+  },
+  {
+    "id": "kyocera-ecosys-m2040dn-tls",
+    "vendor": "kyocera",
+    "model": "ECOSYS M2040dn",
+    "year": 2017,
+    "kind": "モノクロレーザー複合機",
+    "covers": ["eSCL は https だけ（_uscans）", "WSD スキャンと eSCL が同じ UUID", "平文で中身を問い合わせられない"],
+    "note": "UUID 4509a320-… は sane-airscan の WSD の例と同じ値（docs/research/scan-protocols.md 3.4）",
+    "net": {
+      "ports": [443, 631, 9100],
+      "mdns": [
+        {
+          "service": "_uscans._tcp",
+          "instance": "Kyocera ECOSYS M2040dn",
+          "host": "KM7B6A91.local",
+          "port": 443,
+          "txt": { "ty": "Kyocera ECOSYS M2040dn", "rs": "eSCL", "vers": "2.62", "is": "platen,adf", "cs": "binary,grayscale,color", "UUID": "4509a320-00a0-008f-00b6-002507510eca", "adminurl": "https://KM7B6A91.local/airprint" }
+        }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "KYOCERA", "model": "ECOSYS M2040dn" }
+    },
+    "expect": {
+      "functions": ["print", "scan"],
+      "scan": { "method": "escl", "protocols": ["eSCL", "WSD Scan"], "oldWindows": "wsd" }
+    }
+  },
+  {
+    "id": "epson-ds-860-network-unit",
+    "vendor": "epson",
+    "model": "DS-860 + ネットワークインターフェイスユニット",
+    "year": 2014,
+    "kind": "業務用 ADF スキャナ（ネットワーク外付けユニット）",
+    "covers": ["スキャナ単体機", "SNMP の sysDescr「Scan Server」・hrDeviceType は other", "独自方式（ESC/I）"],
+    "note": "SNMP は docs/research/scan-protocols.md 5 の実機データ",
+    "net": {
+      "ports": [80],
+      "snmp": { "version": "v2c", "sysDescr": "EPSON 10/100/1000 Ethernet USB Ext. Scan Server", "hrDeviceType": "other", "hrDeviceDescr": "DS-860" },
+      "other": ["ESC/I TCP 1865", "ENPC UDP 3289"]
+    },
+    "expect": {
+      "functions": ["scan"],
+      "sources": ["snmp"],
+      "scan": { "method": "vendor" }
+    }
+  },
+  {
+    "id": "brother-ads-4700w",
+    "vendor": "brother",
+    "model": "ADS-4700W",
+    "year": 2022,
+    "kind": "ADF スキャナ（Wi-Fi・有線）",
+    "covers": ["スキャナ単体機", "WSD スキャンだけ（印刷の Types が無い）"],
+    "net": {
+      "ports": [80, 5566, 54921],
+      "wsd": { "types": "wsdp:Device wscn:ScanDeviceType", "manufacturer": "Brother", "model": "ADS-4700W", "friendly": "Brother ADS-4700W" },
+      "other": ["Brother 独自 TCP 5566 / 54921"]
+    },
+    "expect": {
+      "functions": ["scan"],
+      "sources": ["wsd"],
+      "scan": { "method": "wsd", "protocols": ["WSD Scan"] }
+    }
+  },
+  {
+    "id": "pfu-scansnap-ix1600",
+    "vendor": "pfu",
+    "model": "ScanSnap iX1600",
+    "year": 2021,
+    "kind": "ドキュメントスキャナ（Wi-Fi）",
+    "covers": ["独自方式だけ（ScanSnap Home）", "WIA / TWAIN 非対応"],
+    "net": {
+      "ports": [],
+      "other": ["ScanSnap Home の独自探索"]
+    },
+    "expect": {
+      "found": false,
+      "gap": "ScanSnap は ScanSnap Home の独自方式でしか見つからない（標準の探索に答えない）。USB でつなぐか ScanSnap Home を案内する"
+    }
+  },
+  {
+    "id": "ricoh-aficio-mp-c3002",
+    "vendor": "ricoh",
+    "model": "Aficio MP C3002",
+    "year": 2012,
+    "kind": "業務用カラー複合機",
+    "covers": ["sysDescr にプリンタ・スキャナ・FAX が並ぶ", "WSD が既定でオフ", "スキャンはネットワーク TWAIN（メーカーのドライバ）"],
+    "net": {
+      "ports": [515, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "RICOH Aficio MP C3002 2.20 / RICOH Network Printer C model / RICOH Network Scanner C model / RICOH Network Facsimile C model", "hrDeviceType": "printer", "hrDeviceDescr": "RICOH Aficio MP C3002", "prtName": "RICOH Aficio MP C3002" }
+    },
+    "expect": {
+      "functions": ["print", "scan"],
+      "sources": ["snmp", "port"],
+      "scan": { "method": "vendor" }
+    }
+  },
+  {
+    "id": "sharp-mx-m266nv",
+    "vendor": "sharp",
+    "model": "MX-M266NV",
+    "year": 2016,
+    "kind": "モノクロ複合機",
+    "covers": ["WSD スキャン", "SNMP は印刷のみ判定（Scanner Unit は hrDevice の 2 行目以降）"],
+    "net": {
+      "ports": [515, 631, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "SHARP MX-M266NV", "hrDeviceType": "printer", "hrDeviceDescr": "SHARP MX-M266NV", "prtName": "SHARP MX-M266NV" },
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "SHARP", "model": "MX-M266NV" }
+    },
+    "expect": {
+      "functions": ["print", "scan"],
+      "scan": { "method": "wsd", "protocols": ["WSD Scan"] }
+    }
+  },
+  {
+    "id": "epson-wf-c5790",
+    "vendor": "epson",
+    "model": "WF-C5790",
+    "year": 2019,
+    "kind": "ビジネスインクジェット複合機",
+    "covers": ["eSCL・両面 ADF", "WSD スキャン"],
+    "net": {
+      "ports": [80, 631, 9100],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "EPSON WF-C5790 Series",
+          "host": "EPSONC5790.local",
+          "port": 631,
+          "txt": { "ty": "EPSON WF-C5790 Series", "rp": "ipp/print", "pdl": "application/octet-stream,image/pwg-raster,image/urf,image/jpeg,application/pdf", "Scan": "T", "Fax": "T" }
+        },
+        {
+          "service": "_uscan._tcp",
+          "instance": "EPSON WF-C5790 Series",
+          "host": "EPSONC5790.local",
+          "port": 80,
+          "txt": { "txtvers": "1", "vers": "2.63", "rs": "eSCL", "ty": "EPSON WF-C5790 Series", "pdl": "application/pdf,image/jpeg", "cs": "binary,grayscale,color", "is": "platen,adf", "duplex": "T", "UUID": "cfe92100-67c4-11d4-a45f-64eb8c0c5790" }
+        }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "EPSON", "model": "WF-C5790 Series" },
+      "ipp": {
+        "path": "ipp/print",
+        "attrs": {
+          "printer-make-and-model": ["EPSON WF-C5790 Series"],
+          "document-format-supported": ["application/octet-stream", "image/pwg-raster", "image/urf", "image/jpeg", "application/pdf"],
+          "ipp-features-supported": ["ipp-everywhere"]
+        }
+      },
+      "escl": {
+        "port": 80,
+        "caps": { "makeAndModel": "EPSON WF-C5790 Series", "sources": ["platen", "adf", "adf-duplex"], "resolutions": [100, 200, 300, 600, 1200] }
+      }
+    },
+    "expect": {
+      "method": "ipp",
+      "functions": ["print", "scan", "fax"],
+      "scan": { "method": "escl", "protocols": ["eSCL", "WSD Scan"], "sources": ["原稿台", "ADF", "ADF（両面）"] }
+    }
+  },
+  {
+    "id": "canon-pixma-mg6230",
+    "vendor": "canon",
+    "model": "PIXMA MG6230",
+    "year": 2011,
+    "kind": "家庭用インクジェット複合機（古い世代）",
+    "covers": ["eSCL なし", "WSD スキャン", "BJNP（_scanner._tcp 8612）"],
+    "net": {
+      "ports": [80, 631],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "Canon MG6200 series",
+          "host": "Canon0A1B2C.local",
+          "port": 631,
+          "txt": { "ty": "Canon MG6200 series", "rp": "ipp/printer", "pdl": "application/octet-stream,image/urf", "URF": "CP1,MT1-3-8-10-11-12,PQ4-5,RS300-600,SRGB24,W8" }
+        },
+        {
+          "service": "_scanner._tcp",
+          "instance": "Canon MG6200 series",
+          "host": "Canon0A1B2C.local",
+          "port": 8612,
+          "txt": {}
+        }
+      ],
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "Canon", "model": "MG6200 series" },
+      "other": ["BJNP UDP 8612"]
+    },
+    "expect": {
+      "functions": ["print", "scan"],
+      "scan": { "method": "wsd", "protocols": ["WSD Scan", "Bonjour スキャナ"] }
+    }
+  },
+  {
+    "id": "brother-mfc-j6983cdw",
+    "vendor": "brother",
+    "model": "MFC-J6983CDW",
+    "year": 2019,
+    "kind": "A3 インクジェット複合機",
+    "covers": ["eSCL・両面 ADF", "Brother NetScan（UDP 54925）は未対応"],
+    "net": {
+      "ports": [80, 631, 9100, 515],
+      "mdns": [
+        {
+          "service": "_ipp._tcp",
+          "instance": "Brother MFC-J6983CDW",
+          "host": "BRN3C2AF4.local",
+          "port": 631,
+          "txt": { "ty": "Brother MFC-J6983CDW", "rp": "ipp/print", "pdl": "application/octet-stream,image/urf,image/pwg-raster,image/jpeg", "Scan": "T", "Fax": "T" }
+        },
+        {
+          "service": "_uscan._tcp",
+          "instance": "Brother MFC-J6983CDW",
+          "host": "BRN3C2AF4.local",
+          "port": 80,
+          "txt": { "txtvers": "1", "vers": "2.63", "rs": "eSCL", "ty": "Brother MFC-J6983CDW", "is": "platen,adf", "duplex": "T", "cs": "grayscale,color" }
+        }
+      ],
+      "ipp": {
+        "path": "ipp/print",
+        "attrs": {
+          "printer-make-and-model": ["Brother MFC-J6983CDW"],
+          "document-format-supported": ["application/octet-stream", "image/urf", "image/pwg-raster", "image/jpeg"],
+          "ipp-features-supported": ["ipp-everywhere"]
+        }
+      },
+      "escl": {
+        "port": 80,
+        "caps": { "makeAndModel": "Brother MFC-J6983CDW", "sources": ["platen", "adf", "adf-duplex"] }
+      },
+      "other": ["Brother NetScan UDP 54925"]
+    },
+    "expect": {
+      "method": "ipp",
+      "functions": ["print", "scan", "fax"],
+      "scan": { "method": "escl", "protocols": ["eSCL"], "sources": ["原稿台", "ADF", "ADF（両面）"] }
+    }
+  },
+  {
+    "id": "konica-bizhub-c250i",
+    "vendor": "konica",
+    "model": "bizhub C250i",
+    "year": 2019,
+    "kind": "業務用カラー複合機",
+    "covers": ["WSD スキャン", "SNMP（hrDevice が printer・other・network…）"],
+    "net": {
+      "ports": [515, 631, 9100],
+      "snmp": { "version": "v2c", "sysDescr": "KONICA MINOLTA bizhub C250i", "hrDeviceType": "printer", "hrDeviceDescr": "KONICA MINOLTA bizhub C250i", "prtName": "KONICA MINOLTA bizhub C250i" },
+      "wsd": { "types": "wsdp:Device wprt:PrintDeviceType wscn:ScanDeviceType", "manufacturer": "KONICA MINOLTA", "model": "bizhub C250i" }
+    },
+    "expect": {
+      "functions": ["print", "scan"],
+      "scan": { "method": "wsd", "protocols": ["WSD Scan"] }
+    }
+  },
+  {
+    "id": "pfu-fi-7300nx",
+    "vendor": "pfu",
+    "model": "fi-7300NX",
+    "year": 2018,
+    "kind": "業務用ネットワーク スキャナ",
+    "covers": ["独自方式だけ（PaperStream NX Manager / Network Setup Tool）"],
+    "net": {
+      "ports": [],
+      "other": ["Network Setup Tool for fi Series"]
+    },
+    "expect": {
+      "found": false,
+      "gap": "fi-7300NX のネットワーク接続は PFU の独自ツールで行い、標準の探索に答えない（未確認）。USB か PFU のツールを案内する"
+    }
+  }
+]
