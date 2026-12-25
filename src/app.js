@@ -62,7 +62,7 @@ const S = {
   form: { method: 'raw', rawPort: 9100, lprQueue: 'lp', driver: '', name: '' },
   help: null,
   lic: null,
-  version: '0.1.0',
+  version: '0.1.2',
 };
 
 function toast(msg) {

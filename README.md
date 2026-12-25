@@ -69,7 +69,7 @@ npm run dev:mock # 上のシミュレータ相手にアプリを起動（登録�
 
 プリンタかんたん接続は [MIT ライセンス](LICENSE)のオープンソース ソフトウェアです。著作権は株式会社ハシトシステムにあります。
 
-- 入手: Microsoft Store で無料で公開しています: https://apps.microsoft.com/detail/9NN04718DWL2
+- 入手: [Microsoft Store](https://apps.microsoft.com/detail/9NN04718DWL2)（無料・自動で更新）か、[GitHub の Releases](https://github.com/hashito/printer-setup/releases/latest) の ZIP。ZIP は展開して `printer-setup.exe` を起動します（インストール不要・自動更新なし）
 - 不具合の報告・要望は GitHub の Issues へ。直してくれる場合は Pull Request を歓迎します（大きな変更は先に Issue で相談してください）
 - セキュリティの問題は Issues に書かず、GitHub の「Security」→「Report a vulnerability」から知らせてください
 - MIT ライセンスが許すのはコードの利用です。アプリの名前とアイコンは、改変版を配るときは別のものに変えてください

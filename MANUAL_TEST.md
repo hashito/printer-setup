@@ -120,3 +120,8 @@
 - [ ] フッターの利用規約・プライバシーポリシー・オープンソース ライセンスが開く
 - [ ] `Get-AppxPackage hashito.49721B7454B61 | Remove-AppxPackage` で外せる
 - [ ] Store 掲載用: `npm run screenshots` で `store/screenshots/` に 1366x768 が 6 枚できる
+
+## GitHub の Releases の ZIP
+
+1. Releases から `printer-setup-<版>-win64.zip` をダウンロードし、`.sha256` の値と `Get-FileHash` の結果が同じ
+2. 新しいフォルダーに展開し、LICENSE が入っている。`printer-setup.exe` をダブルクリックすると起動し、アプリに出る版がリリースの版と同じ
